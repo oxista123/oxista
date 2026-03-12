@@ -1,0 +1,38 @@
+/* base stylesheet for Oxista */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f8f9fa;
+    color: #343a40;
+}
+
+.navbar-brand {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    font-size: 1.5rem;
+}
+
+footer {
+    background: #f1f1f1;
+    color: #6c757d;
+}
+
+.hero {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 4rem 0;
+    text-align: center;
+}
+
+.btn-primary {
+    background: #667eea;
+    border: none;
+}
+
+.btn-primary:hover {
+    background: #5661b3;
+}
+
+/* small utility tweaks */
+.mx-1 { margin-left: .25rem !important; margin-right: .25rem !important; }
+
+a { text-decoration: none; }
