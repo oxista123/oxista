@@ -1,19 +1,60 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
-    <div class="container">
-        <a class="navbar-brand fw-bold d-flex align-items-center" href="{% url 'home' %}">
-            <i class="fas fa-store me-2"></i> oxista
-        </a>
-        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
-                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-
-        <div class="collapse navbar-collapse" id="mainNav">
-            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
-                <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">About</a></li>
-                <!-- additional links can be added here -->
-            </ul>
-        </div>
+<nav class="navbar">
+    <div class="container d-flex justify-content-between align-items-center">
+        <a href="{% url 'home' %}" class="navbar-brand">MySite</a>
+        <ul class="navbar-links" id="nav-links">
+            <li><a href="{% url 'home' %}" class="{% if request.resolver_match.url_name == 'home' %}active{% endif %}">Home</a></li>
+            <li><a href="{% url 'about' %}" class="{% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a></li>
+            <li><a href="{% url 'posts' %}" class="{% if request.resolver_match.url_name == 'posts' %}active{% endif %}">Posts</a></li>
+        </ul>
+        <div class="hamburger" onclick="toggleMenu()">☰</div>
     </div>
 </nav>
+
+<style>
+    .navbar {
+        background: var(--primary-gradient);
+        padding: 1rem 0;
+        box-shadow: var(--shadow-sm);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+    }
+    .navbar-brand {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: #fff;
+        text-decoration: none;
+        transition: color 0.3s;
+    }
+    .navbar-links {
+        display: flex;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    .navbar-links li { margin: 0 1rem; }
+    .navbar-links a {
+        color: #fff;
+        text-decoration: none;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        transition: background 0.3s, transform 0.3s;
+    }
+    .navbar-links a:hover, .navbar-links a.active {
+        background: rgba(255, 255, 255, 0.2);
+        transform: translateY(-2px);
+    }
+    .hamburger { display: none; cursor: pointer; color: #fff; font-size: 1.5rem; }
+    @media (max-width: 768px) {
+        .navbar-links { display: none; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: var(--primary-gradient); }
+        .navbar-links.active { display: flex; }
+        .hamburger { display: block; }
+    }
+</style>
+
+<script>
+    function toggleMenu() {
+        const links = document.getElementById('nav-links');
+        links.classList.toggle('active');
+    }
+</script>

@@ -36,3 +36,24 @@ footer {
 .mx-1 { margin-left: .25rem !important; margin-right: .25rem !important; }
 
 a { text-decoration: none; }
+
+/* card enhancements */
+.card {
+    border-radius: .75rem;
+}
+.card .card-body {
+    padding: 1.5rem;
+}
+
+/* form specific tweaks */
+.form-label {
+    font-weight: 600;
+}
+
+/* responsive container spacing */
+@media (min-width: 768px) {
+    .container {
+        max-width: 720px;
+    }
+}
+

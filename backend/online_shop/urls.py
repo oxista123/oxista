@@ -23,5 +23,7 @@ urlpatterns = [
     path('', views.home, name='home'),      # root URL
     path('home/', views.home, name='home'),
     path('about/', views.about, name='about'),
+    path('post/', views.posts, name='posts'),
+    path('create_post/', views.create_post, name='create_post'),
 ]
 

@@ -1,4 +1,5 @@
 from django.shortcuts import render
+from .forms import PostsForm
 
 def home(request):
     text = "This is test text"
@@ -9,6 +10,17 @@ def about(request):
     text = "This is test text for ABOUT PAGE"
     context = {"text": text}
     return render(request,"about.html", context)
+
+def posts(request):
+    context = {
+        "form": PostsForm()
+    }
+    return render(request, "posts.html")
+
+def create_post(request):
+    context = {}
+    
+    return render(request, "create_post.html",context)
     
 
 

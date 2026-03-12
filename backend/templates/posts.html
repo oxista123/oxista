@@ -1,0 +1,63 @@
+{% extends 'base.html' %} 
+{% block content %}
+<!-- posts listing page -->
+<section class="hero mb-5">
+    <div class="container text-center">
+        <h1 class="text-white">All Posts</h1>
+        <p class="text-white lead">Browse our latest insights and articles</p>
+        <a href="{% url 'create_post' %}" class="btn btn-primary btn-small mt-3">New Post</a>
+    </div>
+</section>
+
+<section class="container">
+    <!-- search/filter bar -->
+    <form method="get" class="mb-6">
+        <div class="input-icon" style="max-width:400px;">
+            <input type="text" name="q" placeholder="Search posts..." value="{{ request.GET.q }}">
+            <i class="fas fa-search"></i>
+        </div>
+        <button class="btn btn-secondary mt-2" type="submit">Search</button>
+    </form>
+
+    {% if posts %}
+        <div class="grid grid-cols-3">
+            {% for post in posts %}
+                <article class="card fade-up">
+                    <div class="card-image"></div>
+                    <div class="card-body">
+                        <h3 class="card-title">{{ post.title }}</h3>
+                        <p>{{ post.body|truncatechars:100 }}</p>
+                    </div>
+                    <div class="card-footer">
+                        <a href="{% url 'post_detail' post.id %}" class="btn btn-primary btn-small">Read more</a>
+                    </div>
+                </article>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="text-center py-6">
+            <p class="text-secondary mb-4">No posts yet.</p>
+            <a href="{% url 'create_post' %}" class="btn btn-primary">Create one now</a>
+        </div>
+    {% endif %}
+
+    {% if page_obj %}
+    <nav aria-label="Page navigation" class="mt-6">
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+            <li><a href="?page={{ page_obj.previous_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">&laquo;</a></li>
+            {% endif %}
+
+            {% for num in page_obj.paginator.page_range %}
+            <li><a class="{% if page_obj.number == num %}active{% endif %}" href="?page={{ num }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">{{ num }}</a></li>
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li><a href="?page={{ page_obj.next_page_number }}{% if request.GET.q %}&q={{ request.GET.q }}{% endif %}">&raquo;</a></li>
+            {% endif %}
+        </ul>
+    </nav>
+    {% endif %}
+</section>
+
+{% endblock content %} 
